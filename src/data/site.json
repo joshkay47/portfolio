@@ -34,17 +34,17 @@
     }
   ],
   "featured": [
-    "How Luis Suárez",
-    {
-      "project": "kabwe"
-    },
-    "Alisson Becker",
     {
       "app": "tlsg"
     },
     {
+      "project": "kabwe"
+    },
+    "How Luis Suárez",
+    {
       "app": "zambia-anaesthesia-hub"
-    }
+    },
+    "Alisson Becker"
   ],
   "projects": {
     "kabwe": {
