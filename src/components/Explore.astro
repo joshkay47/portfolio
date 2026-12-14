@@ -1,13 +1,17 @@
 ---
 import data from '../data/portfolio.json';
+import { getProjects } from '../lib/projects.js';
 const { pieces, outlets, lists, places, projects, copy } = data;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+// Records that have a project page (the apps) link there, matched by title
+const pages = Object.fromEntries((await getProjects()).map((e) => [e.data.title, `${base}projects/${e.id}/`]));
 // Only what the chart needs goes to the browser
 const payload = {
-  pieces: pieces.map(({ image, featured, ...p }) => p),
+  pieces: pieces.map(({ image, featured, ...p }) => (pages[p.title] ? { ...p, page: pages[p.title] } : p)),
   outlets, lists, places,
   projects: Object.fromEntries(Object.entries(projects).map(([k, v]) => [k, { name: v.name, credit: v.credit }])),
   intro: copy.exploreIntro,
-  base: import.meta.env.BASE_URL.replace(/\/?$/, '/'),
+  base,
 };
 ---
 <section id="explore" class="band">

@@ -1,10 +1,12 @@
 ---
 import '../styles/global.css';
 import { asset } from '../lib/data.js';
-const { title, description = '' } = Astro.props;
+// path: this page's address below the site root (e.g. projects/tlsg/).
+// image: a built image URL for link previews; the default share card otherwise.
+const { title, description = '', path = '', image } = Astro.props;
 // Absolute URLs for link previews (LinkedIn, iMessage, X, WhatsApp)
-const pageUrl = new URL(asset(''), Astro.site).href;
-const shareImage = new URL(asset('og.jpg'), Astro.site).href;
+const pageUrl = new URL(asset(path), Astro.site).href;
+const shareImage = new URL(image || asset('og.jpg'), Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -19,8 +21,8 @@ const shareImage = new URL(asset('og.jpg'), Astro.site).href;
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:image" content={shareImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="627" />
+    {!image && <meta property="og:image:width" content="1200" />}
+    {!image && <meta property="og:image:height" content="627" />}
     <meta property="og:image:alt" content={`${title}: portfolio`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={shareImage} />

@@ -658,6 +658,27 @@
    "project": "kabwe"
   },
   {
+   "id": "zambia-anaesthesia-hub",
+   "title": "Zambia Anaesthesia Hub",
+   "outlet": "apps",
+   "date": "2026-04-30",
+   "datePrecision": "day",
+   "url": "https://apps.apple.com/us/app/zambia-anaesthesia-hub/id6764765329",
+   "featured": true,
+   "method": "App",
+   "themes": [
+    "Technology",
+    "Africa / Zambia"
+   ],
+   "places": [
+    "Zambia"
+   ],
+   "era": "Apps",
+   "line": "",
+   "image": null,
+   "n": "27"
+  },
+  {
    "id": "dear-arsenal-fan-welcome-to-the-other-side",
    "title": "Dear Arsenal Fan, Welcome to the Other Side",
    "outlet": "substack",
@@ -676,7 +697,7 @@
    "era": "Narrative nonfiction",
    "line": "",
    "image": null,
-   "n": "27"
+   "n": "28"
   },
   {
    "id": "how-luis-suarez-ended-my-childhood",
@@ -701,7 +722,26 @@
    "era": "Narrative nonfiction",
    "line": "After more than two hours of football, Ghana is awarded a free kick in the last minute of extra time. My brother and I rise in unison. A great cross into the box and then a booming header. It looks like the ball has crossed the line for Ghana!",
    "image": null,
-   "n": "28"
+   "n": "29"
+  },
+  {
+   "id": "the-low-scoring-game",
+   "title": "The Low Scoring Game",
+   "outlet": "apps",
+   "date": "2026-06-10",
+   "datePrecision": "day",
+   "url": "https://apps.apple.com/us/app/the-low-scoring-game/id6761733132",
+   "featured": true,
+   "method": "App",
+   "themes": [
+    "Football",
+    "Technology"
+   ],
+   "places": [],
+   "era": "Apps",
+   "line": "",
+   "image": null,
+   "n": "30"
   }
  ],
  "outlets": [
@@ -724,6 +764,11 @@
    "id": "substack",
    "name": "Not Everything's About Football",
    "short": "Substack"
+  },
+  {
+   "id": "apps",
+   "name": "Apps",
+   "short": "Apps"
   }
  ],
  "lists": {
@@ -734,7 +779,8 @@
    "Interview",
    "Documentary",
    "Column",
-   "Review"
+   "Review",
+   "App"
   ],
   "themes": [
    "Football",
@@ -761,7 +807,8 @@
    "College reporting",
    "Football analytics",
    "Documentary",
-   "Narrative nonfiction"
+   "Narrative nonfiction",
+   "Apps"
   ]
  },
  "places": {
@@ -838,6 +885,11 @@
   "Stanford": {
    "lon": -122.17,
    "lat": 37.43,
+   "label": "l"
+  },
+  "Zambia": {
+   "lon": 27.85,
+   "lat": -13.13,
    "label": "l"
   }
  },

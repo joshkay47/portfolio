@@ -1,0 +1,20 @@
+---
+// Card for one piece from the sheet (article, essay, film). Used in Selected work and on /writing/.
+import MiniStrip from './MiniStrip.astro';
+import Thumb from './Thumb.astro';
+import Slot from './Slot.astro';
+import { outletById, formatDate } from '../lib/data.js';
+const { piece: p, from = 'Selected work' } = Astro.props;
+const outlet = outletById[p.outlet];
+---
+<article class="card" data-o={p.outlet}>
+  <div class="row">
+    <span>No. <span class="num">{p.n}</span></span>
+    <span class="src"><i class={`dot f-${p.outlet}`}></i>{outlet.name}</span>
+  </div>
+  <Thumb image={p.image} outletName={outlet.name} />
+  <MiniStrip hits={[p.id]} />
+  <h3><a href={p.url} target="_blank" rel="noopener" data-gc={p.title} data-gc-from={from}>{p.title}</a></h3>
+  <div class="row"><span>{formatDate(p)}</span><span>{p.method}</span></div>
+  {p.line ? <p class="c-line">{p.line}</p> : <Slot class="line" label="Card line" hint="One or two sentences" />}
+</article>

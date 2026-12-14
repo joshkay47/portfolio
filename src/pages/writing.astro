@@ -1,0 +1,26 @@
+---
+// Every piece from the sheet except the apps, newest first, grouped by year.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import PieceCard from '../components/PieceCard.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+import { pieces } from '../lib/data.js';
+
+const writing = pieces.filter((p) => p.outlet !== 'apps').reverse();
+const years = [...new Set(writing.map((p) => p.date.slice(0, 4)))];
+---
+<Base title={`Writing · ${site.name}`} path="writing/">
+  <PageHead title="Writing" meta={`${writing.length} pieces`} />
+  {years.map((y, i) => (
+    <section class="band" id={i === 0 ? 'work' : `y${y}`}>
+      <div class="wrap">
+        <div class="sec-head"><h2>{y}</h2></div>
+        <div class="feat">
+          {writing.filter((p) => p.date.startsWith(y)).map((p) => <PieceCard piece={p} from="Writing page" />)}
+        </div>
+      </div>
+    </section>
+  ))}
+  <Footer />
+</Base>

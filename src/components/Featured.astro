@@ -2,13 +2,17 @@
 import site from '../data/site.json';
 import MiniStrip from './MiniStrip.astro';
 import Thumb from './Thumb.astro';
-import Slot from './Slot.astro';
+import ProjectCard from './ProjectCard.astro';
+import PieceCard from './PieceCard.astro';
+import { getProjects } from '../lib/projects.js';
 import { pieces, byId, projects, outletById, formatDate, asset } from '../lib/data.js';
 
 const find = (prefix) => pieces.find((p) => p.title.startsWith(prefix.replace(/\?$/, '')));
+// Apps and other projects from src/content/projects/ (drafts only show in dev)
+const apps = Object.fromEntries((await getProjects()).map((e) => [e.id, e]));
 const items = site.featured
-  .map((f) => (typeof f === 'string' ? { piece: find(f) } : { project: projects[f.project], id: f.project }))
-  .filter((f) => f.piece || f.project);
+  .map((f) => (typeof f === 'string' ? { piece: find(f) } : f.app ? { app: apps[f.app] } : { project: projects[f.project], id: f.project }))
+  .filter((f) => f.piece || f.project || f.app);
 const recordCount = items.reduce((n, f) => n + (f.project ? 2 : 1), 0);
 ---
 <section id="work" class="band">
@@ -16,6 +20,7 @@ const recordCount = items.reduce((n, f) => n + (f.project ? 2 : 1), 0);
     <div class="sec-head"><h2>Selected work</h2><span class="meta">{recordCount} of {pieces.length} records</span></div>
     <div class="feat">
       {items.map((f) => {
+        if (f.app) return <ProjectCard entry={f.app} />;
         if (f.project) {
           const film = byId[f.project.film];
           const essay = byId[f.project.essay];
@@ -49,21 +54,7 @@ const recordCount = items.reduce((n, f) => n + (f.project ? 2 : 1), 0);
             </article>
           );
         }
-        const p = f.piece;
-        const outlet = outletById[p.outlet];
-        return (
-          <article class="card" data-o={p.outlet}>
-            <div class="row">
-              <span>No. <span class="num">{p.n}</span></span>
-              <span class="src"><i class={`dot f-${p.outlet}`}></i>{outlet.name}</span>
-            </div>
-            <Thumb image={p.image} outletName={outlet.name} />
-            <MiniStrip hits={[p.id]} />
-            <h3><a href={p.url} target="_blank" rel="noopener" data-gc={p.title} data-gc-from="Selected work">{p.title}</a></h3>
-            <div class="row"><span>{formatDate(p)}</span><span>{p.method}</span></div>
-            {p.line ? <p class="c-line">{p.line}</p> : <Slot class="line" label="Card line" hint="One or two sentences" />}
-          </article>
-        );
+        return <PieceCard piece={f.piece} />;
       })}
     </div>
   </div>

@@ -1,0 +1,110 @@
+---
+// Template for every project page. All text comes from the project's index.md.
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import Slot from '../../components/Slot.astro';
+import Footer from '../../components/Footer.astro';
+import site from '../../data/site.json';
+import { getProjects, embedUrl } from '../../lib/projects.js';
+import { asset } from '../../lib/data.js';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const p = entry.data;
+const { Content } = await render(entry);
+const hasBody = (entry.body ?? '').trim().length > 0;
+const shareImage = p.cover ? (await getImage({ src: p.cover.src, width: 1200, format: 'jpg' })).src : undefined;
+// A tall (phone) cover is shown whole at phone width rather than cropped across the column.
+const portrait = p.cover && p.cover.src.height > p.cover.src.width;
+const video = p.video && (p.video.url || p.video.file) ? p.video : null;
+---
+<Base
+  title={`${p.title} · ${site.name}`}
+  description={p.summary}
+  path={`projects/${entry.id}/`}
+  image={shareImage}
+>
+  <div class="band hero-band">
+    <div class="wrap">
+      <SiteNav />
+      <div class="proj-head">
+        {p.kind && <div class="p-kicker" data-o="project">{p.kind}{p.years && `, ${p.years}`}</div>}
+        <h1 class="proj-title">{p.title}</h1>
+        {p.summary ? <p class="proj-summary">{p.summary}</p> : <Slot label="Summary" hint="One or two sentences" />}
+      </div>
+      {p.facts.length > 0 && <div class="dek-row">{p.facts.map((f) => <span>{f.label} <b>{f.value}</b></span>)}</div>}
+    </div>
+  </div>
+
+  <section class="band" id="work">
+    <div class="wrap proj-body">
+      <div class="proj-main">
+        {p.cover && (
+          <figure class={`thumb proj-cover${portrait ? ' portrait' : p.cover.fit !== 'cover' ? ' fit-' + p.cover.fit : ''}`}>
+            <Image src={p.cover.src} alt={p.cover.alt} widths={portrait ? [360, 720] : [600, 1000, 1400]} sizes={portrait ? '360px' : '(max-width:900px) 100vw, 760px'} />
+            {p.cover.credit && <figcaption>{p.cover.credit}</figcaption>}
+          </figure>
+        )}
+        {hasBody ? <div class="prose"><Content /></div> : <Slot class="body" label="Main text" hint="Write it below the --- in index.md" />}
+      </div>
+      <aside class="proj-side">
+        {p.links.length > 0 && (
+          <ul class="proj-links">
+            {p.links.map((l) => <li><a class="p-link" href={l.url} target="_blank" rel="noopener" data-gc={`${p.title}: ${l.label}`} data-gc-from="Project page">→ {l.label}</a></li>)}
+          </ul>
+        )}
+        {p.details.items.length > 0 ? (
+          <div class="proj-details">
+            {p.details.heading ? <h2 class="foot-h">{p.details.heading}</h2> : <Slot label="Details heading" />}
+            <dl>{p.details.items.map((d) => <><dt>{d.label}</dt><dd>{d.value}</dd></>)}</dl>
+          </div>
+        ) : <Slot label="Technical details" hint="details → items in index.md" />}
+      </aside>
+    </div>
+  </section>
+
+  {video && (
+    <section class="band">
+      <div class="wrap">
+        <div class="sec-head">{video.heading ? <h2>{video.heading}</h2> : <Slot label="Video heading" />}</div>
+        <figure class="proj-video" style={`--ar:${video.aspect}`}>
+          {video.url ? (
+            <iframe src={embedUrl(video.url)} title={video.title || p.title} loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+          ) : (
+            <video src={asset(video.file)} controls preload="metadata" playsinline title={video.title || undefined}></video>
+          )}
+          {video.caption && <figcaption>{video.caption}</figcaption>}
+        </figure>
+      </div>
+    </section>
+  )}
+
+  <section class="band">
+    <div class="wrap">
+      {p.gallery.images.length > 0 ? (
+        <>
+          <div class="sec-head">{p.gallery.heading ? <h2>{p.gallery.heading}</h2> : <Slot label="Gallery heading" />}</div>
+          <div class="gallery">
+            {p.gallery.images.map((g, i) => (
+              <figure class="shot">
+                <a href={g.src.src} target="_blank" rel="noopener" aria-label={g.alt ? undefined : `Screenshot ${i + 1} of ${p.gallery.images.length}, full size`}>
+                  <Image src={g.src} alt={g.alt} widths={[320, 640, 960]} sizes="(max-width:560px) 100vw, 300px" loading="lazy" />
+                </a>
+                {g.caption && <figcaption>{g.caption}</figcaption>}
+                {!g.alt && <Slot label="Alt text" hint="Describe the screenshot for screen readers" />}
+              </figure>
+            ))}
+          </div>
+        </>
+      ) : <Slot label="Screenshots" hint="gallery → images in index.md" />}
+    </div>
+  </section>
+
+  <Footer />
+</Base>

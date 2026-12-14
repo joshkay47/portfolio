@@ -15,7 +15,7 @@ const THEMES = data.lists.themes, METHODS = data.lists.methods, ERAS = data.list
 const INTRO = data.intro;
 // short field names keep the chart code compact
 const R = data.pieces.map((p,i)=>({i, id:p.n, t:p.title, o:p.outlet, d:p.date, dp:p.datePrecision==='year'?'y':'', u:p.url,
-  m:p.method, th:p.themes, pl:p.places, era:p.era, line:p.line, project:p.project, date:new Date(p.date+'T12:00:00')}));
+  m:p.method, th:p.themes, pl:p.places, era:p.era, line:p.line, project:p.project, page:p.page, date:new Date(p.date+'T12:00:00')}));
 const LANES = [...new Set(R.map(r=>r.o))];
 const fmtFull = d3.timeFormat('%b %-d, %Y');
 const fdate = r => r.dp==='y' ? String(r.date.getFullYear()) : fmtFull(r.date);
@@ -250,6 +250,10 @@ function render(){
 
 /* ---------- phone layout for Explore ---------- */
 const mq = matchMedia('(max-width:640px)');
+// Records with a project page on this site (the apps) link there; the rest link out.
+const goLink = r => r.page
+  ? `<a class="go" href="${r.page}">Project page →</a>`
+  : `<a class="go" href="${r.u}" target="_blank" rel="noopener" data-gc="${r.t.replace(/"/g,'&quot;')}" data-gc-from="Explore">${r.o==='film'?'Watch the film':'Read at '+oName(r.o)} ↗</a>`;
 const pieceBtn = r => `<li class="vt-item"><button type="button" class="mv-piece" data-i="${r.i}"><i class="dot f-${r.o}"></i><span>${r.t}<small>${oShort(r.o)} · ${fdate(r)} · ${r.m}</small></span></button></li>`;
 function accordion(groups){
   return `<div class="acc">${groups.map(g=> g.items.length
@@ -298,7 +302,7 @@ function openSheet(i){
       <dt>Themes</dt><dd>${r.th.join(', ')}</dd><dt>Places</dt><dd>${r.pl.map(k=>PLACES[k].name).join(', ')||'—'}</dd>
       ${r.project?`<dt>Project</dt><dd>${PROJECTS[r.project].name}</dd>`:''}</dl>
     ${r.line?`<p class="c-line">${r.line}</p>`:''}
-    <a class="go" href="${r.u}" target="_blank" rel="noopener" data-gc="${r.t.replace(/"/g,'&quot;')}" data-gc-from="Explore">${r.o==='film'?'Watch the film':'Read at '+oName(r.o)} ↗</a>`;
+    ${goLink(r)}`;
   sh.hidden=false; document.getElementById('sheetBg').hidden=false;
   document.getElementById('shClose').onclick=closeSheet; document.getElementById('shClose').focus();
 }
@@ -357,7 +361,7 @@ function panel(){
         ${r.project&&PROJECTS[r.project].credit&&r.o==='film'?`<dt>Credit</dt><dd>${PROJECTS[r.project].credit}</dd>`:''}
       </dl>
       ${r.line?`<p class="c-line">${r.line}</p>`:''}
-      <a class="go" href="${r.u}" target="_blank" rel="noopener" data-gc="${r.t.replace(/"/g,'&quot;')}" data-gc-from="Explore">${r.o==='film'?'Watch the film':'Read at '+oName(r.o)} ↗</a>`;
+      ${goLink(r)}`;
   } else if(f){
     const rs = R.filter(matches);
     p.innerHTML = `${chip}<div class="ph">${rs.length} piece${rs.length===1?'':'s'}</div>

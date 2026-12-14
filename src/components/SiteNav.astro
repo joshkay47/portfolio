@@ -1,0 +1,11 @@
+---
+// Main menu. On the homepage the links jump within the page; elsewhere they lead back to it.
+import { asset } from '../lib/data.js';
+const { home = false } = Astro.props;
+const to = (id) => (home ? `#${id}` : `${asset('')}#${id}`);
+---
+<header class="site">
+  <nav class="site" aria-label="Main">
+    <a href={to('work')}>Work</a><a href={asset('writing/')}>Writing</a><a href={asset('apps/')}>Apps</a><a href={to('explore')}>Explore</a><a href={to('contact')}>Contact</a>
+  </nav>
+</header>

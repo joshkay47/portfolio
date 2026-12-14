@@ -1,5 +1,5 @@
 {
-  "_help": "Site settings that don't fit the sheet. Pieces are matched by the start of their title.",
+  "_help": "Site settings that don't fit the sheet. In featured, pieces are matched by the start of their title; {\"app\": \"<folder>\"} is a project from src/content/projects/.",
   "name": "Josh Kalenga",
   "outlets": [
     {
@@ -25,6 +25,12 @@
       "sheet": "Not Everything's About Football",
       "name": "Not Everything's About Football",
       "short": "Substack"
+    },
+    {
+      "id": "apps",
+      "sheet": "Apps",
+      "name": "Apps",
+      "short": "Apps"
     }
   ],
   "featured": [
@@ -33,7 +39,12 @@
       "project": "kabwe"
     },
     "Alisson Becker",
-    "Will You Meet Your Spouse",
+    {
+      "app": "tlsg"
+    },
+    {
+      "app": "zambia-anaesthesia-hub"
+    },
     "'Link'"
   ],
   "projects": {
@@ -70,6 +81,12 @@
       "src": null
     },
     "Dear Arsenal Fan": {
+      "src": null
+    },
+    "The Low Scoring Game": {
+      "src": null
+    },
+    "Zambia Anaesthesia Hub": {
       "src": null
     }
   },

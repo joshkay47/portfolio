@@ -1,0 +1,14 @@
+---
+// Top band for the section pages (/writing/, /apps/): menu, big title, a count.
+import SiteNav from './SiteNav.astro';
+const { title, meta = '' } = Astro.props;
+---
+<div class="band hero-band">
+  <div class="wrap">
+    <SiteNav />
+    <div class="proj-head">
+      <h1 class="proj-title">{title}</h1>
+    </div>
+    {meta && <div class="dek-row"><span>{meta}</span></div>}
+  </div>
+</div>

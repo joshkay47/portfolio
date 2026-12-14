@@ -1,0 +1,26 @@
+---
+// Card for a project (src/content/projects/), linking to its own page.
+// Used in Selected work and in the Projects section.
+import { Image } from 'astro:assets';
+import Slot from './Slot.astro';
+import { asset } from '../lib/data.js';
+const { entry } = Astro.props;
+const { id, data: p } = entry;
+---
+<article class="card" data-o="project">
+  <div class="row">
+    <span>{p.years}</span>
+    {p.kind ? <span class="src">{p.kind}</span> : <Slot label="Kind" />}
+  </div>
+  {p.cover ? (
+    <figure class={`thumb${p.cover.fit !== 'cover' ? ' fit-' + p.cover.fit : ''}`}>
+      <Image src={p.cover.src} alt="" widths={[400, 800]} sizes="(max-width:560px) 100vw, 380px" loading="lazy" />
+      {p.cover.credit && <figcaption>{p.cover.credit}</figcaption>}
+    </figure>
+  ) : (
+    <div class="thumb none" aria-hidden="true"><span>{p.title}</span></div>
+  )}
+  <h3><a href={asset(`projects/${id}/`)}>{p.title}</a></h3>
+  {p.summary ? <p class="c-line">{p.summary}</p> : <Slot class="line" label="Summary" hint="One or two sentences" />}
+  {p.draft && <span class="draft-flag">Draft: hidden on the live site</span>}
+</article>
