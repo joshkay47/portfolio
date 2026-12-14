@@ -59,4 +59,14 @@ const projects = defineCollection({
     }),
 });
 
-export const collections = { projects };
+// Optional notes.md beside a project's index.md (e.g. Engineering notes), shown in
+// the column beside the cover. Its id is the project's folder name.
+const notes = defineCollection({
+  loader: glob({
+    base: './src/content/projects',
+    pattern: '*/notes.md',
+    generateId: ({ entry }) => entry.split('/')[0],
+  }),
+});
+
+export const collections = { projects, notes };

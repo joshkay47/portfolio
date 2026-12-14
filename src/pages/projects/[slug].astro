@@ -1,7 +1,8 @@
 ---
-// Template for every project page. All text comes from the project's index.md.
+// Template for every project page. All text comes from the project's index.md,
+// plus an optional notes.md (e.g. Engineering notes) shown in the side column.
 import { Image, getImage } from 'astro:assets';
-import { render } from 'astro:content';
+import { render, getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import Slot from '../../components/Slot.astro';
@@ -19,6 +20,8 @@ const { entry } = Astro.props;
 const p = entry.data;
 const { Content } = await render(entry);
 const hasBody = (entry.body ?? '').trim().length > 0;
+const notesEntry = await getEntry('notes', entry.id);
+const Notes = notesEntry ? (await render(notesEntry)).Content : null;
 const shareImage = p.cover ? (await getImage({ src: p.cover.src, width: 1200, format: 'jpg' })).src : undefined;
 // A tall (phone) cover is shown whole at phone width rather than cropped across the column.
 const portrait = p.cover && p.cover.src.height > p.cover.src.width;
@@ -43,7 +46,7 @@ const video = p.video && (p.video.url || p.video.file) ? p.video : null;
   </div>
 
   <section class="band" id="work">
-    <div class="wrap proj-body">
+    <div class={`wrap proj-body${portrait ? ' portrait' : ''}`}>
       <div class="proj-main">
         {p.cover && (
           <figure class={`thumb proj-cover${portrait ? ' portrait' : p.cover.fit !== 'cover' ? ' fit-' + p.cover.fit : ''}`}>
@@ -51,7 +54,7 @@ const video = p.video && (p.video.url || p.video.file) ? p.video : null;
             {p.cover.credit && <figcaption>{p.cover.credit}</figcaption>}
           </figure>
         )}
-        {hasBody ? <div class="prose"><Content /></div> : <Slot class="body" label="Main text" hint="Write it below the --- in index.md" />}
+        {!portrait && (hasBody ? <div class="prose"><Content /></div> : <Slot class="body" label="Main text" hint="Write it below the --- in index.md" />)}
       </div>
       <aside class="proj-side">
         {p.links.length > 0 && (
@@ -59,6 +62,7 @@ const video = p.video && (p.video.url || p.video.file) ? p.video : null;
             {p.links.map((l) => <li><a class="p-link" href={l.url} target="_blank" rel="noopener" data-gc={`${p.title}: ${l.label}`} data-gc-from="Project page">→ {l.label}</a></li>)}
           </ul>
         )}
+        {Notes && <div class="prose proj-notes"><Notes /></div>}
         {p.details.items.length > 0 ? (
           <div class="proj-details">
             {p.details.heading ? <h2 class="foot-h">{p.details.heading}</h2> : <Slot label="Details heading" />}
@@ -67,6 +71,11 @@ const video = p.video && (p.video.url || p.video.file) ? p.video : null;
         ) : <Slot label="Technical details" hint="details → items in index.md" />}
       </aside>
     </div>
+    {portrait && (
+      <div class="wrap proj-after">
+        {hasBody ? <div class="prose"><Content /></div> : <Slot class="body" label="Main text" hint="Write it below the --- in index.md" />}
+      </div>
+    )}
   </section>
 
   {video && (

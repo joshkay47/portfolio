@@ -21,6 +21,7 @@ Each project is a folder in `src/content/projects/`, e.g. `src/content/projects/
 
 - `index.md`: the fields at the top (between the `---` lines) and your main text underneath, in Markdown. The comments in the file list every field.
 - the project's images (cover, screenshots), referred to from `index.md` as `./name.png`.
+- optionally `notes.md` (e.g. Engineering notes), shown in the column beside the cover.
 
 Apps also need a row on the sheet's Pieces tab (outlet **Apps**, title exactly as in `index.md`) to appear in Explore; clicking them there opens their project page.
 
