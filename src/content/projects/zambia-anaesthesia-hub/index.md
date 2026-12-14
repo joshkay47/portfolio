@@ -57,6 +57,8 @@ gallery:
 #   aspect: 16/9      # 9/16 for a phone screen recording
 ---
 
+## APP DESCRIPTION
+
 The app includes daily machine check checklists, RSI and situational checklists, resuscitation algorithms, an emergency quick reference handbook, and obstetric epidural guidelines.
 
 Emergency content is stored on-device so critical references are always available, even in facilities with limited connectivity. No login required to read.

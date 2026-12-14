@@ -31,9 +31,6 @@ details:
 gallery:
   heading: ""
   images:
-    - src: ./screen-2.png
-      alt: "Player profile screen showing a ring chart labelled 6 games with 3 exact, 5 correct and 2 wrong predictions, the player's rank, points and average, and their Football Identity and competition predictions."
-      caption: ""
     - src: ./screen-3.png
       alt: "Open Mode screen for World Cup group-stage matches, showing two finished matches with the player's predicted scores and points, and an upcoming match with empty score boxes and a Lock In button."
       caption: ""
@@ -54,17 +51,19 @@ gallery:
 #   aspect: 16/9      # 9/16 for a phone screen recording
 ---
 
+## APP DESCRIPTION
+
 Pick scorelines for randomly selected matches. Nail the exact score? Zero points. Correct result, wrong score? One point. Get it wrong? Three points. Miss the deadline? Also three. Lowest total wins.
 
-## TERRACE MODE
+### TERRACE MODE
 
 Start a terrace with your mates. Scorelines are unique per match — once someone claims a score, it's gone. First come, first served. A shameless, deeply petty co-commentator tracks every pick, every miss, every bottle job.
 
-## OPEN MODE
+### OPEN MODE
 
 Predict any match solo — no terrace needed, no scoreline restrictions. See how you stack up against everyone on the global leaderboard.
 
-## FEATURES
+### FEATURES
 
 - Unique scoreline mechanic — claim your prediction on the terrace before your mate does
 - AI co-commentator with opinions and zero filter

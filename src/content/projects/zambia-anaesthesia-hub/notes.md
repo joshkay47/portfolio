@@ -6,7 +6,7 @@ The goal is to help healthcare professionals in Zambia access critical informati
 
 ### DESIGN DECISIONS
 
-The most consequential design decision is bundling the files into the app binary itself, rather than always reading them from the cloud, which circumvents poor network conditions.
+The most consequential design decision is bundling the files into the app package itself, rather than always reading them from the cloud, which circumvents poor network conditions.
 
 However, medicine is an evolving practice, so new documents sometimes need to be added or old ones edited. A hidden part of the app lets an admin add and update content. From the user's perspective, the app syncs this new content only when it can (when the internet connection is reliable), and it stays downloaded from then on. There is no need to update the app through the Google Play Store or the Apple App Store.
 

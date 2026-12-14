@@ -8,6 +8,8 @@ I built The Low Scoring Game because I was having trouble staying in touch with 
 
 I use AI to roast users' predictions and accompanying hot takes, drawing on their prediction history, the team they support and other context. This simulates an element of my group's dynamics I like to call "keeping the receipts". In other words, the AI is able to encourage the banter between us, based on what we know of our friends' historical foolery.
 
+![A match thread in The Low Scoring Game for Chelsea vs Liverpool. Elisha predicts 2-2 and Josh predicts 1-2. The AI co-commentator replies to Josh: "Josh has gone for a 1-2 away win at Stamford Bridge while quietly backing Arsenal for the title and Tottenham for the drop — that is an emotional hedge fund masquerading as a prediction."](./roast.png)
+
 Once a score is taken, no one else can take it. This maximises personal responsibility and ownership of one's own decision, adds to the humour, and creates a game tension: you may want to predict early, since there are more scores available to pick from, but you may also want to hold out, since you'll have more information to base your pick on.
 
 ### INITIAL EXPERIMENT

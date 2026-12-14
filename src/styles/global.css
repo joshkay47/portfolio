@@ -348,7 +348,7 @@ body .foot{border-top:3px solid var(--ink)}
 .prose h3{font:700 20px/1.15 var(--head);text-transform:uppercase;margin:1.4em 0 .4em}
 .prose a{text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
 .prose blockquote{border-left:3px solid var(--red);padding-left:14px;color:var(--ink-2)}
-.prose img{display:block;height:auto;border:1.5px solid var(--ink)}
+.prose img{display:block;height:auto;max-width:min(100%,320px);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);margin:4px 0 1.4em}
 .prose code{font:inherit;background:var(--paper-2);padding:0 4px}
 
 /* screenshots: kept at their own proportions, so phone shots stay tall */
